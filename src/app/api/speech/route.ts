@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isVoiceId } from "@/lib/tts";
+import { createClient as createSupabaseClient } from "@/lib/supabase/server";
 export const runtime = "nodejs";
-export async function POST(req:NextRequest) {
+
+export async function POST(req: NextRequest) {
  try {
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
+   const supabase = await createSupabaseClient();
+   const { data: { user } } = await supabase.auth.getUser();
+   if (!user) return NextResponse.json({ error: "Bitte melde dich an, um Audio zu generieren." }, { status: 401 });
+  }
   const body = await req.json();
   const text = typeof body.text === "string" ? body.text.trim() : "";
   const voice = typeof body.voice === "string" ? body.voice : "alloy";
