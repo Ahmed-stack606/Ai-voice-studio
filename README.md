@@ -1,30 +1,31 @@
 # VOXORA AI
 
-A German-first AI voice platform starter: text-to-speech studio, voice library, transcription workspace, project history, and provider-ready architecture.
+A German-first AI voice SaaS foundation: a polished dashboard, text-to-speech studio, voice library, and server-side speech API integration.
 
-## Status
-Initial application foundation. Real audio generation requires a server-side provider API key. Demo mode is clearly labeled and never pretends to generate real audio.
+## Implemented in this repository
+- Responsive dark SaaS dashboard and German UI.
+- Text-to-speech workspace with six selectable provider voices, text length validation, settings UI, generated MP3 playback and download.
+- Server-side speech endpoint with input validation and honest missing-key/error handling.
+- Health endpoint to check whether a speech provider key is configured.
+- Supabase client bootstrap (hosted auth and persistence still need to be wired into user flows).
+- Architecture and security roadmap.
 
-## Stack
-- Next.js App Router + TypeScript
-- Tailwind CSS
-- Supabase-ready authentication/database integration
-- Server-side OpenAI-compatible speech provider adapter
-- Browser audio playback and downloads
+## Important status
+This is a working starter/MVP codebase, **not yet a complete production ElevenLabs replacement**. Voice cloning, transcription, dubbing, speech-to-speech, sound effects, billing, API key management, authentication, and persistent project storage are not implemented yet. Navigation for planned modules is marked as in development. No fake audio is returned.
 
-## Setup
+## Run locally
 1. Install Node.js 20+.
 2. Run `npm install`.
 3. Copy `.env.example` to `.env.local`.
-4. Add `OPENAI_API_KEY` to enable real speech generation.
-5. Optionally add Supabase URL and anon key to enable hosted persistence/auth.
-6. Run `npm run dev`.
+4. Add your provider key as `OPENAI_API_KEY` to enable real TTS.
+5. Optionally add Supabase project URL and anon key.
+6. Run `npm run dev` and open the local development URL.
 
-## Environment
-See `.env.example`. Never expose provider keys through NEXT_PUBLIC variables.
+## Environment variables
+See `.env.example`. Provider credentials must remain server-side and must never be exposed as `NEXT_PUBLIC_*`.
 
-## Safety
-Voice cloning is not enabled in this initial release. Add it only with explicit speaker consent, identity safeguards, and provider support. Do not use generated voices for impersonation or fraud.
+## Architecture
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Roadmap
-Authentication and tenant persistence, voice cloning consent flow, speech-to-speech, dubbing, transcription, sound effects, API keys, billing, and admin controls.
+## Voice safety
+Voice cloning is intentionally not enabled in this initial version. Any future cloning feature must require documented speaker consent, prohibit impersonation and deceptive use, and support revocation/deletion.
